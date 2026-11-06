@@ -1,7 +1,7 @@
 pipeline {
   agent any
   stages {
-    stages('Build') {
+    stage('Build') {
       steps {
         echo 'Build: validando el proyecto'
         sh 'python3 -m py_compile hola.py'
