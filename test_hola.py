@@ -4,11 +4,11 @@ from hola import saludar
 class TestHola(unittest.TestCase):
 
 	def test_saludo(self):
-		selfassertEqual(
+		self.assertEqual(
 			saludar(),
 			"Hola Mundo desde DevSecOps"
 		)
 
-if _name_ == "_main_":
+if __name__ == "__main__":
 	unittest.main()
 
