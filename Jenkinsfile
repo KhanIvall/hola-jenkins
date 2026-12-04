@@ -45,6 +45,13 @@ pipeline {
           docker rm zap
           pkill -f "flask run" || true
         '''
+	        
+	sh '''
+          . .venv/bin/activate
+          pip install pip-audit
+          pip-audit -r requirements.txt -f markdown -o reportes-seguridad/pip-audit-report.md || true
+          pip-audit -r requirements.txt || true
+        '''
       }
     }
     stage('Deploy') {
